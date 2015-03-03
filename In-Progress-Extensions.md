@@ -18,6 +18,12 @@ Request Changes
   <th>Description</th>
  </tr>
  <tr>
+  <td>user.ext.identities</td>
+  <td>Array</td>
+  <td>[]</td>
+  <td>An array of user identity objects.</td>
+ </tr>
+ <tr>
   <td>user.ext.identities.name</td>
   <td>String</td>
   <td>digitru.st, adtruth.com</td>
