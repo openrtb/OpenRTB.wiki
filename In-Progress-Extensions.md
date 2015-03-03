@@ -6,7 +6,7 @@ For each element, please include sponsoring companies and example syntax.
 
 Sponsor: Rubicon Project
 
-The goal is to support third party identity providers such as [Digitru.st](http://www.digitru.st/) and publisher-provided identity.
+The goal is to support third party identity providers such as [Digitru.st](http://www.digitru.st/) as well as publisher-provided identities.
 
 Request Changes
 
