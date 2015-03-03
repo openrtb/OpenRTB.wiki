@@ -2,9 +2,55 @@ The intention here is to describe extensions in active use by one or more exchan
 
 For each element, please include sponsoring companies and example syntax.
 
+### Third Party User Identity
+
+Sponsor: Rubicon Project
+
+The goal is to support third party identity providers such as [Digitru.st](http://www.digitru.st/) and publisher-provided identity.
+
+Request Changes
+
+<table>
+ <tr>
+  <th>Identities Object</th>
+  <th>Type</th>
+  <th>Example values</th>
+  <th>Description</th>
+ </tr>
+ <tr>
+  <td>user.ext.identities.name</td>
+  <td>String</td>
+  <td>digitru.st, adtruth.com</td>
+  <td>The name field provides a top-level domain for the entity responsible for this ID</td>
+ </tr>
+ <tr>
+  <td>user.ext.identities.id</td>
+  <td>String</td>
+  <td>1c7f11fa5d3129fa</td>
+  <td>A unique user identifier provided by the named entity</td>
+ </tr>
+</table>
+
+Example Request
+
+```
+{
+ "user":{
+  "ext":{
+   "identities":[
+    {
+     "name":"digitru.st",
+     "value":"1c7f11fa5d3129fa"
+    }
+   ]
+  }
+ }
+}
+```
+
 ### CA Senate Bill 568: Privacy: Internet: minors
 
-Implemented at: Rubicon Project
+Sponsor: Rubicon Project
 
 The goal is to support [California Senate Bill No. 568](http://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201320140SB568).
 
