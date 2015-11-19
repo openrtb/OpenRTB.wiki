@@ -30,7 +30,7 @@ Request Changes
   <td>The name field provides a top-level domain for the entity responsible for this ID</td>
  </tr>
  <tr>
-  <td>user.ext.identities.id</td>
+  <td>user.ext.identities.value</td>
   <td>String</td>
   <td>1c7f11fa5d3129fa</td>
   <td>A unique user identifier provided by the named entity</td>
