@@ -119,6 +119,71 @@ Comparing to OpenRTB 2.3:
 }
 ```
 
+# Alternatives
+
+## Summary
+
+* move hviewability and viewtrack into a sub-object of imp
+* change score from a % to a float
+* added a vendor representing top-level domain of the organization responsible for scoring
+
+## Request
+
+```
+{
+    "id": "48a6666792dc1ebfb68f8fb16aaa7bb5e6f0cccf",
+    "at": 2,
+    "tmax": 120,
+    "imp": [
+        {
+            "id": "1",
+            "tagid": "30174",
+            "viewability": {
+                "score": 0.87,
+                "vendor": "integralads.com",
+                "track": 1
+            },
+            "banner": {
+                "w": 300,
+                "h": 250,
+                "pos": 1,
+                "battr": [],
+                "topframe": 1
+            }
+        }
+    ],
+    "site": {
+        "id": "12345",
+        "name": "Example Site",
+        "domain": "example.com",
+        "cat": [
+            "IAB1-1",
+            "IAB1-3"
+        ],
+        "page": "http://www.example.com/foo?bar=1",
+        "publisher": {
+            "id": "67890"
+        }
+    },
+    "device": {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_7_5) AppleWebKit/537.4 (KHTML, like Gecko) Chrome/22.0.1229.94 Safari/537.4",
+        "ip": "192.168.1.10",
+        "geo": {
+            "country": "NLD",
+            "region": "NB",
+            "type": 2
+        },
+        "language": "en",
+        "js": 1,
+        "devicetype": 2
+    },
+    "user": {
+        "id": "fe845197532eb8b02a11a1576b12e7957ab7d26f",
+        "buyeruid": "2761F376-7D7A-472A-8392-0735FF36F74C"
+    }
+}
+```
+
 # Trust and Fraud
 
 Subject of trust and fraud is outside of scope of this document. DSPs should take additional steps to validate  correct use of initial viewability and correct reporting of actual viewability (e.g., doing spot checks or using a 3d party).
