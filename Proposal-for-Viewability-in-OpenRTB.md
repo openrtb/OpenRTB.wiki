@@ -33,6 +33,92 @@ Comparing to OpenRTB 2.3:
 2. Changes to **banner.pos** and **video.pos**: extend definitions of above fold or below fold to mean "50% or more" for above fold and "less than 50%" for below fold. Also **imp.native** currently doesn't have this field, so its worth promoting **pos** from **banner** / **video** to **imp** level.
 3. New response field **bid.viewtrack[]**; array of strings; Array of viewability tracking URLs, expected to return a 1x1 image or 204 response. These URLs are called by exchange once impression becomes viewable (as per IAB definition).
 
+## Examples
+
+### Request
+
+```
+{
+    "id": "48a6666792dc1ebfb68f8fb16aaa7bb5e6f0cccf",
+    "at": 2,
+    "tmax": 120,
+    "imp": [
+        {
+            "id": "1",
+            "tagid": "30174",
+            "hviewability": 87,
+            "viewtrack": 1,
+            "banner": {
+                "w": 300,
+                "h": 250,
+                "pos": 1,
+                "battr": [],
+                "topframe": 1
+            }
+        }
+    ],
+    "site": {
+        "id": "12345",
+        "name": "Example Site",
+        "domain": "example.com",
+        "cat": [
+            "IAB1-1",
+            "IAB1-3"
+        ],
+        "page": "http://www.example.com/foo?bar=1",
+        "publisher": {
+            "id": "67890"
+        }
+    },
+    "device": {
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_7_5) AppleWebKit/537.4 (KHTML, like Gecko) Chrome/22.0.1229.94 Safari/537.4",
+        "ip": "192.168.1.10",
+        "geo": {
+            "country": "NLD",
+            "region": "NB",
+            "type": 2
+        },
+        "language": "en",
+        "js": 1,
+        "devicetype": 2
+    },
+    "user": {
+        "id": "fe845197532eb8b02a11a1576b12e7957ab7d26f",
+        "buyeruid": "2761F376-7D7A-472A-8392-0735FF36F74C"
+    }
+}
+```
+
+### Response
+
+```
+{
+    "id": "48a6666792dc1ebfb68f8fb16aaa7bb5e6f0cccf",
+    "seatbid": [
+        {
+            "seat": "731",
+            "bid": [
+                {
+                    "price": 2.250013,
+                    "adm": "<script type='javascript' src='http://example.com/dsp/creative?id=12345678&auction=${AUCTION_ID}&price=${AUCTION_PRICE}'></script>",
+                    "adomain": [
+                        "highbidder.com"
+                    ],
+                    "crid": "12345678",
+                    "dealid": "XYZ-123-456",
+                    "id": "1",
+                    "impid": "1",
+                    "viewtrack": [
+                        "http://www.example.com/pixel1/inview",
+                        "http://www.example.com/pixel2/inview"
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
 # Trust and Fraud
 
 Subject of trust and fraud is outside of scope of this document. DSPs should take additional steps to validate  correct use of initial viewability and correct reporting of actual viewability (e.g., doing spot checks or using a 3d party).
