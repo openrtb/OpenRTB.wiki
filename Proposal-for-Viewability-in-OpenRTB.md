@@ -28,10 +28,11 @@ In all cases, the proposal is to:
 
 Comparing to OpenRTB 2.3:
 
-1. New request object **imp.viewability**; optional array of viewability objects.
-2. New request **imp.viewability[n].score**; float; default undefined; Historic viewability of the placement, value between 0 and 1, -1 reserved for "unknown".
-3. New request field **imp.viewability[n].track**; integer; default 0; 1 indicates that the exchange supports viewability tracking on this bid, 0 = otherwise.
-4. New request field **imp.viewability[n].vendor**; string; represents the top-level corporate domain (without "www") of the organization responsible for viewability measurement. The goal is to allow for vendor extensibility while ensuring common vendors are represented equivalently across exchanges.
+1. New request object **imp.viewability**; optional viewability object.
+3. New request field **imp.viewability.track**; integer; default 0; 1 indicates that the exchange supports viewability tracking on this bid, 0 = otherwise.
+4. New request object **imp.viewability.score[n]; optional array of in-view scores by vendor.
+5. New request field **imp.viewability.score[n].inview**; float; default undefined; Historic viewability of the placement, value between 0 and 1, -1 reserved for "unknown".
+4. New request field **imp.viewability.score[n].vendor**; string; represents the top-level corporate domain (without "www") of the organization responsible for viewability measurement. The goal is to allow for vendor extensibility while ensuring common vendors are represented equivalently across exchanges.
 5. Changes to **banner.pos** and **video.pos**: extend definitions of above fold or below fold to mean "50% or more" for above fold and "less than 50%" for below fold. Also **imp.native** currently doesn't have this field, so in future major versions its worth promoting **pos** from **banner** / **video** to **imp** level.
 6. New response field **bid.viewtrack[]**; array of strings; Array of viewability tracking URLs, expected to return a 1x1 image or 204 response. These URLs are called by exchange once impression becomes viewable (as per IAB definition).
 
@@ -48,18 +49,19 @@ Comparing to OpenRTB 2.3:
         {
             "id": "1",
             "tagid": "30174",
-            "viewability": [
-             {
-                "score": 0.87,
-                "vendor": "integralads.com",
-                "track": 1
-             },
-             {
-                "score": 0.23,
-                "vendor": "example.com",
-                "track": 1
-             }
-            ],
+            "viewability": {
+             "track": 1,
+             "score": [
+              {
+                "inview": 0.87,
+                "vendor": "integralads.com"
+              },
+              {
+                "inview": 0.23,
+                "vendor": "example.com"
+              }
+             ]
+            },
             "banner": {
                 "w": 300,
                 "h": 250,
