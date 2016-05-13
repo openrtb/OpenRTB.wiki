@@ -36,6 +36,14 @@ Comparing to OpenRTB 2.3:
 6. Changes to **banner.pos** and **video.pos**: extend definitions of above fold or below fold to mean "50% or more" for above fold and "less than 50%" for below fold. Also **imp.native** currently doesn't have this field, so in future major versions its worth promoting **pos** from **banner** / **video** to **imp** level.
 7. New response field **bid.viewtrack[]**; array of strings; Array of viewability tracking URLs, expected to return a 1x1 image or 204 response. These URLs are called by exchange once impression becomes viewable (as per IAB definition).
 
+## Scoring
+
+An in-view score is a float value between 0 and 1, defined as the likelihood of the active impression being considered "in view", according to the IAB definition.
+
+Undefined are the details of this calculation, including
+* length of the historical time window used to produce an aggregate score
+* dimensions on which the score is aggregated, for example page URL, ad slot and ad size.
+
 ## Examples
 
 ### Request
