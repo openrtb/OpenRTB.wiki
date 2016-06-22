@@ -31,14 +31,14 @@ Comparing to OpenRTB 2.3:
 1. New request object **imp.viewability**; optional viewability object.
 2. New request field **imp.viewability.track**; integer; optional, default 0; 1 indicates that the exchange supports viewability tracking on this bid, 0 = otherwise.
 3. New request object **imp.viewability.score[n]**; optional array of in-view scores by vendor.
-4. New request field **imp.viewability.score[n].inview**; float; optional, default "unknown"; Historic viewability of the placement, value between 0 and 1 representing an historical percent of impressions which are in view.
+4. New request field **imp.viewability.score[n].inview**; integer; optional, default "unknown"; Historic viewability of the placement, value between 0 and 100 representing an historical percent of impressions which are in view.
 5. New request field **imp.viewability.score[n].vendor**; string; optional, default "SSP's or publisher's own measurement"; represents the top-level corporate domain (without "www") of the organization responsible for viewability measurement. The goal is to allow for vendor extensibility while ensuring common vendors are represented equivalently across exchanges. Optional, missing value indicates the exchange as technology vendor.
 6. Changes to **banner.pos** and **video.pos**: extend definitions of above fold or below fold to mean "50% or more" for above fold and "less than 50%" for below fold. Also **imp.native** currently doesn't have this field, so in future major versions its worth promoting **pos** from **banner** / **video** to **imp** level.
 7. New response field **bid.viewtrack[]**; array of strings; Array of viewability tracking URLs, expected to return a 1x1 image or 204 response. These URLs are called by exchange once impression becomes viewable (as per IAB definition).
 
 ## Scoring
 
-An in-view score is a float value between 0 and 1, defined as the likelihood of the active impression being considered "in view", according to the IAB definition.
+An in-view score is an integer value between 0 and 100, defined as the likelihood of the active impression being considered "in view", according to the IAB definition.
 
 Undefined are the details of this calculation, including
 * length of the historical time window used to produce an aggregate score
@@ -61,11 +61,11 @@ Undefined are the details of this calculation, including
              "track": 1,
              "score": [
               {
-                "inview": 0.87,
+                "inview": 87,
                 "vendor": "integralads.com"
               },
               {
-                "inview": 0.23,
+                "inview": 23,
                 "vendor": "example.com"
               }
              ]
