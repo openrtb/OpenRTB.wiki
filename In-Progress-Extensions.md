@@ -26,12 +26,6 @@ Request Changes
  <tr>
   <td>user.ext.digitrust.id</td>
   <td>String</td>
-  <td></td>
-  <td>The name field provides a top-level domain for the entity responsible for this ID</td>
- </tr>
- <tr>
-  <td>user.ext.digitrust.id</td>
-  <td>String</td>
   <td>T4MNpfKqn9D9sMuPuH/e3c+14heCiUWXjbg+vN5OqYlYFmh3V8GAtQhQRYx2vuUJ8wJ7nEtFgkmX0jAKW+0i3dvm4Ak/GraYN92IsGHofjubb5zxShu8kQgUQzGn8pSZoNnNOt6OfXy5MiJ5izmM/wSeoA3hwbSaiLaNwbksYcNGrbbxQtDD+ni6hyRsS2vdrqKLE4gGob4MqcZBQQ95YhGr0Ix22EJs2CgD9KnDJ+O9X53d36vi2qbEtFi9+w7tG+LwTfLqTqq6XK30UAc9HxtuWBM1HQFdP9JvDShRo5V0yFZ0PsLgay3puVIHzAaQhj6gBkjsjRzG10CW8DnrHA==</td>
   <td>Encrypted user ID as provided by DigiTrust.</td>
  </tr>
